@@ -40,6 +40,12 @@ export type GuideEntry = {
   category: string;
   topic: Exclude<GuideTopicId, "all">;
   tools: Exclude<GuideToolId, "all">[];
+  /**
+   * Go-live date in Lagos time, "YYYY-MM-DD". Use a full ISO timestamp
+   * ("2026-10-14T18:30:00+01:00") for an exact time. Sorts /guide and the
+   * RSS feed at /guide/rss.xml, which Kit emails to subscribers, so a new
+   * guide needs today's date (never a past one) to land at the top.
+   */
   publishedAt: string;
   sections: GuideSection[];
   /** Full-bleed document layout instead of standard post view */

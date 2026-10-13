@@ -3,11 +3,13 @@ import { Suspense } from "react";
 
 import GuidesSubnav from "@/components/guides/GuidesSubnav";
 import ShellBottomNav from "@/components/layout/ShellBottomNav";
+import { GUIDES_FEED_ALTERNATE_TYPES } from "@/lib/guides-feed";
 
 export const metadata: Metadata = {
   title: "Free AI Guides",
   description:
     "Free AI guides from Mercy Thaddeus — setup, prompts, workflows, career, and creative playbooks. Attention Factory.",
+  alternates: { types: GUIDES_FEED_ALTERNATE_TYPES },
 };
 
 export default function GuideLayout({

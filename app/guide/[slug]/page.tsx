@@ -8,6 +8,7 @@ import {
   GUIDE_ENTRIES,
   getGuideBySlug,
 } from "@/components/guides/guides-data";
+import { GUIDES_FEED_ALTERNATE_TYPES } from "@/lib/guides-feed";
 import { buildShareMetadata } from "@/lib/site-metadata";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -180,11 +181,16 @@ export async function generateMetadata({
   const entry = getGuideBySlug(slug);
   if (!entry) return { title: "Guide not found" };
 
-  return buildShareMetadata({
+  const metadata = buildShareMetadata({
     title: entry.title,
     description: entry.excerpt,
     path: `/guide/${slug}`,
   });
+  // Page-level alternates replace the layout's, so re-add the RSS link here.
+  return {
+    ...metadata,
+    alternates: { ...metadata.alternates, types: GUIDES_FEED_ALTERNATE_TYPES },
+  };
 }
 
 export default async function GuidePostPage({ params }: PageProps) {
